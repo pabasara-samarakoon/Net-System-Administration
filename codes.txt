@@ -1,0 +1,148 @@
+dcs-user@dcs-user:~$ openssl version
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+\dcs-user@dcs-user:~$ \man openssl
+dcs-user@dcs-user:~$ mkdir 2021CSC050
+dcs-user@dcs-user:~$ cd 2021CSC050/
+dcs-user@dcs-user:~/2021CSC050$ echo "Hello OpenSSL" > message.txt
+dcs-user@dcs-user:~/2021CSC050$ ls
+message.txt
+dcs-user@dcs-user:~/2021CSC050$ openssl base64 -in message.txt -out message.b64
+dcs-user@dcs-user:~/2021CSC050$ cat message.b64
+SGVsbG8gT3BlblNTTAo=
+dcs-user@dcs-user:~/2021CSC050$ openssl base64 -d -in message.b64 -out decoded.txt
+dcs-user@dcs-user:~/2021CSC050$ cat decoded.txt
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ echo "Attempt one try again!!" > try.txt
+echo "Attempt one try againcat decoded.txt" > try.txt
+dcs-user@dcs-user:~/2021CSC050$ ls
+decoded.txt  message.b64  message.txt  try.txt
+dcs-user@dcs-user:~/2021CSC050$ openssl base64 -in try.txt -out try.b64
+dcs-user@dcs-user:~/2021CSC050$ cat try.b64
+QXR0ZW1wdCBvbmUgdHJ5IGFnYWluY2F0IGRlY29kZWQudHh0Cg==
+dcs-user@dcs-user:~/2021CSC050$ openssl base64 -d -in try.b64 -out trydecode.txt
+dcs-user@dcs-user:~/2021CSC050$ cat trydecode.txt
+Attempt one try againcat decoded.txt
+dcs-user@dcs-user:~/2021CSC050$ ls
+decoded.txt  message.b64  message.txt  try.b64  trydecode.txt  try.txt
+dcs-user@dcs-user:~/2021CSC050$ cat message.txt
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ cat decoded.txt
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ cat try.txt
+Attempt one try againcat decoded.txt
+dcs-user@dcs-user:~/2021CSC050$ echo "Hellooo" > try.txt
+dcs-user@dcs-user:~/2021CSC050$ cat try.txt
+Hellooo
+dcs-user@dcs-user:~/2021CSC050$ cat trydecode.txt
+Attempt one try againcat decoded.txt
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha256 message.txt
+SHA2-256(message.txt)= 9c480b679a65077ce82484de0515f09c0c2067be3b0488ff427e8c5d8cdac21c
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -md5 message.txt
+MD5(message.txt)= 14bc321370d21d33a8c9a30dfc581243
+dcs-user@dcs-user:~/2021CSC050$ open dgst -sha256 try.txt
+xdg-open: unexpected option '-sha256'
+Try 'xdg-open --help' for more information.
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha256 try.txt
+SHA2-256(try.txt)= 430b82f685cec94877b3f114c16170cd2f267eb0ace5bac46ddd8d35edae8071
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -md5 try.txt
+MD5(try.txt)= c7dd1ef57c7ad4c3d4bce9316fb92cad
+dcs-user@dcs-user:~/2021CSC050$ echo "Hello OpenSSL!" > message2.txt
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha256 message2.txt
+SHA2-256(message2.txt)= a5532c7f2c9a18ae3976a91eddf93faf7f6ed1653fe7bf73daee1eddfc999577
+dcs-user@dcs-user:~/2021CSC050$ cat message2.txt
+Hello OpenSSL!
+dcs-user@dcs-user:~/2021CSC050$ ^[[200~openssl list -digest-algorithms
+openssl: command not found
+dcs-user@dcs-user:~/2021CSC050$ openssl list -digest-algorithm
+list: Unknown option: -digest-algorithm
+list: Use -help for summary.
+dcs-user@dcs-user:~/2021CSC050$ man openssl | grep "hash"
+           Generation of hashed passwords.
+       rehash
+           named by the hash values.
+       commands, see  openssl-engine(1),  openssl-rehash(1),  and
+       openssl-prime(1),    openssl-rand(1),   openssl-rehash(1),
+dcs-user@dcs-user:~/2021CSC050$ man openssl
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -list
+Supported digests:
+-blake2b512                -blake2s256                -md4                      
+-md5                       -md5-sha1                  -ripemd                   
+-ripemd160                 -rmd160                    -sha1                     
+-sha224                    -sha256                    -sha3-224                 
+-sha3-256                  -sha3-384                  -sha3-512                 
+-sha384                    -sha512                    -sha512-224               
+-sha512-256                -shake128                  -shake256                 
+-sm3                       -ssl3-md5                  -ssl3-sha1                
+-whirlpool                 
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha256 message.txt
+SHA2-256(message.txt)= 9c480b679a65077ce82484de0515f09c0c2067be3b0488ff427e8c5d8cdac21c
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha224 message.txt
+SHA2-224(message.txt)= 86fbd41f4aa684f53b21126a0ee8bf347ffac7eb1f309fdc4ae47e2b
+dcs-user@dcs-user:~/2021CSC050$ openssl dgst -sha384 message.txt
+SHA2-384(message.txt)= 868455c53f23c6b804b32444d901204e51f3922f202e6dd08517c719f0ad475b54b7a5c92ca91e99edf6b476f2ad72ca
+dcs-user@dcs-user:~/2021CSC050$ openssl enc -aes-256-cbc -salt -in message.txt -out message.enc
+enter AES-256-CBC encryption password:
+Verifying - enter AES-256-CBC encryption password:
+*** WARNING : deprecated key derivation used.
+Using -iter or -pbkdf2 would be better.
+dcs-user@dcs-user:~/2021CSC050$ openssl enc -aes-256-cbc -salt -in message.txt -out message.enc
+enter AES-256-CBC encryption password:
+Verifying - enter AES-256-CBC encryption password:
+*** WARNING : deprecated key derivation used.
+Using -iter or -pbkdf2 would be better.
+dcs-user@dcs-user:~/2021CSC050$ openssl enc -aes-256-cbc -d -in message.enc -out message.dec
+enter AES-256-CBC decryption password:
+*** WARNING : deprecated key derivation used.
+Using -iter or -pbkdf2 would be better.
+dcs-user@dcs-user:~/2021CSC050$ cat message.dec
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ openssl rand -base64 32 > secret.key
+dcs-user@dcs-user:~/2021CSC050$ openssl enc -aes-256-cbc -in message.txt -out message2.enc -pass file:secret.key
+*** WARNING : deprecated key derivation used.
+Using -iter or -pbkdf2 would be better.
+dcs-user@dcs-user:~/2021CSC050$ openssl enc -d  -aes-256-cbc -in message2.enc -out message2_decrypt.txt -pass file:secret.key
+*** WARNING : deprecated key derivation used.
+Using -iter or -pbkdf2 would be better.
+dcs-user@dcs-user:~/2021CSC050$ cat message2_decrypt.txt
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ openssl list -cipher-algorithms
+Legacy:
+  AES-128-CBC
+  id-aes128-CCM
+  AES-128-CFB
+  AES-128-CFB1
+  AES-128-CFB8
+  AES-128-CTR
+  AES-128-ECB
+  id-aes128-GCM
+  AES-128-OCB
+...
+ DES-EDE-CBC @ default
+  DES-EDE-OFB @ default
+  DES-EDE-CFB @ default
+  ChaCha20 @ default
+  ChaCha20-Poly1305 @ default
+dcs-user@dcs-user:~/2021CSC050$ openssl genrsa -out private.key 2048
+dcs-user@dcs-user:~/2021CSC050$ openssl rsa -in private.key -pubout -out public.key
+writing RSA key
+dcs-user@dcs-user:~/2021CSC050$ openssl rsautl -encrypt - inkey public.key  -pubin -in message.txt -out message.rsa
+The command rsautl was deprecated in version 3.0. Use 'pkeyutl' instead.
+rsautl: Unknown option: -
+rsautl: Use -help for summary.
+dcs-user@dcs-user:~/2021CSC050$ openssl rsautl -encrypt -inkey public.key  -pubin -in message.txt -out message.rsa
+The command rsautl was deprecated in version 3.0. Use 'pkeyutl' instead.
+dcs-user@dcs-user:~/2021CSC050$ openssl rsautl -decrypt -inkey private.key -in message.rsa -out message_out.txt
+The command rsautl was deprecated in version 3.0. Use 'pkeyutl' instead.
+dcs-user@dcs-user:~/2021CSC050$ cat message.rsa.dec
+cat: message.rsa.dec: No such file or directory
+dcs-user@dcs-user:~/2021CSC050$ cat message_out.txt
+Hello OpenSSL
+dcs-user@dcs-user:~/2021CSC050$ cat message.rsa.dec
+cat: message.rsa.dec: No such file or directory
+dcs-user@dcs-user:~/2021CSC050$ cat message.rsa
+O�!���O�o����=���������'��x>s���@�&�����A��ź��V�+�K��haL�wN+��u���]6������d0�z+�W`*��B�v��9�Jr2�<��V��!T�*K�>���!?�b���o�YѼ�f�$)T5�v��9C��d�"��������Au:�*у���쿜��&�.�����P��6c���x�%&����ֶdcs-user@dcs-user:~/2021CSC050$ cat message.dec
+Hello OpenSSL
+
+
+
+
